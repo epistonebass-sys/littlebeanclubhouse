@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Little Bean Clubhouse — Grow &amp; Learn!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  :root{
+    --bg:#FFF6DE; --bg2:#FFFBEB; --surface:#FFFFFF; --surface2:#FFF3C4;
+    --ink:#2E1F0E; --muted:#6B543E; --line:#F0D9A8;
+    --jungle:#1E6B2E; --jungle-dark:#14501F; --leaf:#2FA84F; --leaf-light:#E6F6D9;
+    --gold:#FFB81C; --gold-dark:#D98E00; --sun:#FFD94D;
+    --brown:#7A3E1D; --brown2:#9C5A2B; --bean:#B06A32;
+    --red:#E94F3D; --sky:#DFF3FF;
+    --radius:24px;
+    --shadow:0 10px 30px rgba(122,62,29,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#132016; --bg2:#182A1B; --surface:#1E3322; --surface2:#243D28;
+      --ink:#FFF6DE; --muted:#D8C9A8; --line:#35543A;
+      --leaf-light:#243D28; --sky:#1E3322;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.fred{font-family:"Fredoka",sans-serif;line-height:1.05;letter-spacing:-.02em}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* NAV */
+  .topbar{position:sticky;top:12px;z-index:50;padding:0 14px}
+  .nav{max-width:1120px;margin:0 auto;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fredoka";font-weight:700;font-size:18px;line-height:1;color:var(--brown)}
+  @media(prefers-color-scheme:dark){.brand{color:#FFD94D}}
+  .brand-dot{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px;flex:0 0 auto;border:2px solid var(--brown)}
+  .brand small{display:block;font-family:"Nunito";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);font-weight:900;margin-top:2px}
+  .links{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+  .links a{text-decoration:none;font-weight:900;font-size:14px;padding:9px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  .links a:hover{background:var(--leaf-light)}
+  .links a.cta{background:var(--jungle);color:#fff}
+  .links a.cta:hover{background:var(--jungle-dark)}
+  @media(max-width:720px){.links a:not(.cta){display:none}.brand{font-size:16px}}
+  /* HERO */
+  .hero{padding:28px 0 8px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--gold);color:var(--brown);font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+  @media(prefers-color-scheme:dark){.pill{background:var(--surface);color:var(--sun)}}
+  .pill i{width:8px;height:8px;background:var(--leaf);border-radius:50%;display:block}
+  .hero h1{font-size:clamp(42px,6vw,68px);margin:16px 0 10px;color:var(--brown)}
+  @media(prefers-color-scheme:dark){.hero h1{color:#FFF6DE}}
+  .hero h1 em{font-style:normal;color:var(--leaf)}
+  .hero h1 .gold{color:var(--gold-dark)}
+  .hero p.lead{font-size:19px;line-height:1.55;color:var(--muted);max-width:34em;margin:0}
+  .hero p.lead strong{color:var(--ink)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:900;font-size:16px;padding:14px 20px;border-radius:999px;min-height:52px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--jungle);color:#fff;box-shadow:0 6px 0 var(--jungle-dark)}
+  .btn-primary:active{transform:translateY(3px);box-shadow:0 3px 0 var(--jungle-dark)}
+  .btn-gold{background:var(--gold);color:#3A2200;box-shadow:0 6px 0 var(--gold-dark);border-color:#FFE08A}
+  .btn-gold:active{transform:translateY(3px);box-shadow:0 3px 0 var(--gold-dark)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .hero-meta span{background:var(--surface);border:1.5px solid var(--line);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:800}
+  .hero-art{position:relative}
+  .hero-art img.main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;border:4px solid #fff;box-shadow:var(--shadow)}
+  @media(prefers-color-scheme:dark){.hero-art img.main{border-color:var(--line)}}
+  .hero-badge{position:absolute;left:14px;bottom:14px;background:#fff;color:#1E3322;border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:260px}
+  .hero-badge strong{font-family:"Fredoka";display:block;font-size:15px;line-height:1.1}
+  .hero-badge span{font-size:13px;color:#5A4632;line-height:1.3;display:block;margin-top:2px}
+  .logo-strip{margin-top:22px;background:var(--surface);border:2px dashed var(--line);border-radius:20px;padding:14px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+  @media(max-width:560px){.logo-strip{grid-template-columns:86px 1fr}}
+  .logo-strip img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:14px;background:#FFF8E7}
+  .logo-strip p{margin:0;font-size:14.5px;color:var(--muted)}
+  .logo-strip p strong{color:var(--ink)}
+  /* TICKER */
+  .ticker{margin:26px 0 6px;background:var(--jungle);color:#fff;border-radius:999px;padding:10px 6px;overflow:hidden}
+  .ticker-inner{display:flex;gap:0;white-space:nowrap;font-family:"Fredoka";font-weight:600;font-size:15px;letter-spacing:.02em}
+  .ticker-inner span{padding:0 14px}
+  .ticker-inner span::after{content:"  •";color:var(--gold);margin-left:14px}
+  /* SECTIONS */
+  section{padding:42px 0}
+  .sec-head{max-width:680px;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);margin:8px 0 8px}
+  .sec-head p{margin:0;color:var(--muted);font-size:17px}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--leaf)}
+  /* FRIENDS */
+  .friends{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.friends{grid-template-columns:1fr}}
+  .friend{background:var(--surface);border:2px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .friend-img{height:240px;overflow:hidden;background:#FFF3C4}
+  .friend-img img{width:100%;height:100%;object-fit:cover}
+  .friend-img.bean img{object-fit:cover;object-position:8% center}
+  .friend-img.sprout img{object-position:6% center}
+  .friend-body{padding:20px}
+  .friend-body h3{font-size:26px;margin:0}
+  .role{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;margin:4px 0 10px}
+  .friend-body p{margin:0;color:var(--muted);font-size:15.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tags span{font-size:12.5px;font-weight:900;padding:6px 9px;border-radius:999px;background:var(--leaf-light);color:var(--jungle-dark)}
+  @media(prefers-color-scheme:dark){.tags span{color:#B9E8A8}}
+  /* INTERIOR */
+  .interior{background:var(--jungle);color:#fff;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr}
+  @media(max-width:860px){.interior{grid-template-columns:1fr}}
+  .interior img{width:100%;height:100%;min-height:320px;object-fit:cover}
+  .interior-text{padding:28px}
+  .interior-text h2{font-size:34px;margin:6px 0 10px;color:#fff}
+  .interior-text p{color:#DFF0D6;margin:0}
+  .checklist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px}
+  .checklist li::before{content:"✓";width:26px;height:26px;flex:0 0 26px;background:var(--gold);color:#231400;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px}
+  /* WATCH */
+  .watch-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:start}
+  @media(max-width:860px){.watch-grid{grid-template-columns:1fr}}
+  .video-card{background:#1A1208;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:3px solid #2E1F0E}
+  .video-card video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+  .video-meta{padding:18px 20px 20px;color:#FFF6DE}
+  .video-meta h3{margin:0;font-size:24px;color:#fff}
+  .video-meta p{margin:6px 0 0;color:#E8DCC2;font-size:15px}
+  .lines{margin-top:14px;display:grid;gap:8px}
+  .lines div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:14px}
+  .lines b{color:var(--gold)}
+  .next-card{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+  .next-card h3{font-size:24px;margin:6px 0 8px}
+  .next-card p{color:var(--muted);margin:0;font-size:15.5px}
+  .next-badge{display:inline-block;background:#FFF0B8;color:#6B4A00;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1.5px solid var(--gold)}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:16px 0 0;display:grid;gap:10px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14.5px;font-weight:700}
+  .steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--jungle);color:#fff;display:grid;place-items:center;font-family:"Fredoka";font-weight:700}
+  /* COUNT GAME */
+  .game{background:linear-gradient(180deg,var(--surface),var(--surface2));border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);margin-top:18px}
+  .game h3{margin:0;font-size:24px}
+  .game p{color:var(--muted);margin:6px 0 0}
+  .beans-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .bean-btn{width:64px;height:64px;border-radius:50%;border:3px solid var(--brown);background:#C97A3A;color:#fff;font-family:"Fredoka";font-size:22px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:.15s}
+  .bean-btn[aria-pressed="true"]{background:var(--jungle);border-color:var(--jungle-dark);transform:scale(1.06)}
+  .bean-btn:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .count-display{margin-top:14px;font-family:"Fredoka";font-size:20px;min-height:30px}
+  .count-display strong{color:var(--jungle);font-size:28px}
+  /* FORMAT */
+  .format{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:900px){.format{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.format{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px}
+  .step-num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"Fredoka";font-weight:700;color:#fff;margin-bottom:10px}
+  .step h3{font-size:18px;margin:0 0 6px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  /* COMIC */
+  .comic-card{background:var(--surface);border:2px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .comic-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px 0}
+  .comic-badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge-latest{display:inline-block;background:var(--gold);color:#3A2200;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1.5px solid var(--gold-dark)}
+  .badge-no{display:inline-block;background:var(--leaf-light);color:var(--jungle-dark);font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line)}
+  @media(prefers-color-scheme:dark){.badge-no{color:#B9E8A8}}
+  .comic-date{font-weight:900;font-size:14px;color:var(--muted)}
+  .comic-fig{margin:14px 14px 0;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+  .comic-fig a{display:block}
+  .comic-fig img{width:100%;height:auto}
+  .comic-body{padding:18px 20px 22px}
+  .comic-body h3{font-size:clamp(24px,3.4vw,32px);margin:0}
+  .comic-body>p{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:46em}
+  .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:700px){.panels{grid-template-columns:1fr}}
+  .panel-cap{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14.5px;font-weight:700}
+  .panel-cap b{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--jungle);color:#fff;display:grid;place-items:center;font-family:"Fredoka";font-size:14px}
+  .archive-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:30px 0 12px}
+  .archive-head h3{font-size:24px;margin:0}
+  .archive-head p{margin:0;color:var(--muted);font-size:14.5px;font-weight:700}
+  .archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.archive-grid{grid-template-columns:1fr}}
+  .archive-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:block}
+  .archive-card img{width:100%;aspect-ratio:3/1;object-fit:cover;border-bottom:2px solid var(--line)}
+  .archive-card div{padding:12px 14px 14px}
+  .archive-card strong{font-family:"Fredoka";display:block;font-size:16.5px;line-height:1.2}
+  .archive-card span{font-size:13.5px;color:var(--muted);font-weight:700}
+  .archive-read{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:600}
+  .archive-next{border:2px dashed var(--gold-dark);border-radius:20px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 18px;gap:4px}
+  .archive-next .sprout-emoji{font-size:30px;line-height:1}
+  .archive-next strong{font-family:"Fredoka";font-size:17px}
+  .archive-next span{font-size:13.5px;color:var(--muted);font-weight:700}
+  /* SONG */
+  .song-wrap{background:#1E3322;color:#FFF6DE;border-radius:32px;padding:28px;position:relative;overflow:hidden}
+  .song-wrap::before{content:"♪ ♫ ♪";position:absolute;right:18px;top:12px;font-size:28px;color:rgba(255,184,28,.35);letter-spacing:10px}
+  .song-wrap h2{color:#fff;font-size:36px;margin:6px 0 6px}
+  .song-wrap .kicker{color:var(--gold)}
+  .song-wrap>p{color:#D8E8CC;max-width:36em;margin:0}
+  .song-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
+  @media(max-width:860px){.song-grid{grid-template-columns:1fr}}
+  .verse{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
+  .verse.chorus{background:var(--gold);color:#2E1F0E;border-color:#FFE08A}
+  .verse h3{margin:0 0 10px;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+  .verse p{margin:0;white-space:pre-line;font-size:15.5px;line-height:1.65;font-weight:700}
+  .verse.chorus p{font-weight:800}
+  /* COLOR */
+  .color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:860px){.color-grid{grid-template-columns:repeat(2,1fr)}}
+  .color-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+  .color-card img{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#fff;padding:6px}
+  .color-card div{padding:12px 14px}
+  .color-card strong{font-family:"Fredoka";display:block}
+  .color-card span{font-size:13.5px;color:var(--muted)}
+  .color-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .color-list span{background:var(--surface);border:1.5px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:800;font-size:13.5px}
+  /* PLUSH + SHARE */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .plush{background:var(--surface);border:2px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .plush img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#fff}
+  .plush div{padding:18px 20px 20px}
+  .plush h3{margin:0;font-size:22px}
+  .plush p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .share{background:var(--surface);border:2px solid var(--line);border-radius:32px;padding:26px;display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center;box-shadow:var(--shadow)}
+  @media(max-width:860px){.share{grid-template-columns:1fr}}
+  .share h2{font-size:34px;margin:6px 0 8px}
+  .share p{color:var(--muted);margin:0}
+  .domain{font-family:"Fredoka";font-size:clamp(20px,3vw,28px);color:var(--jungle);word-break:break-all;margin-top:12px}
+  .share img.qr-logo{width:100%;border-radius:20px;border:2px solid var(--line);background:#FFF8E7}
+  .qr-row{display:flex;gap:14px;align-items:center;margin-top:16px;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+  .qr-row img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}
+  .qr-row p{font-size:14px;margin:0}
+  footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+  footer strong{font-family:"Fredoka";color:var(--brown);font-size:18px;display:block}
+  @media(prefers-color-scheme:dark){footer strong{color:var(--sun)}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true">🌱</span><span>Little Bean Clubhouse<small>Grow &amp; Learn!</small></span></a>
+    <div class="links">
+      <a href="#friends">Friends</a><a href="#watch">Watch</a><a href="#comic">Comic</a><a href="#sing">Sing Along</a><a href="#color">Color &amp; Play</a><a href="#visit" class="cta">Visit Us →</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i> A jungle clubhouse for little learners</span>
+        <h1>Where little beans <em>grow</em> big minds — and <span class="gold">learn</span> while they play.</h1>
+        <p class="lead">Welcome in! <strong>Poe</strong> is waiting at the bamboo door with <strong>Beebo</strong> and <strong>Sprout</strong>. Every visit teaches one small, happy thing — a letter, a number, a kind word, a song — through stories, drawing, and music in a sunny, Jamaican-flavored world.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#watch">▶ Watch Episode 1</a>
+          <a class="btn btn-gold" href="assets/asset-01-a413c4b01bcf.pdf" download>🎨 Free Coloring Book</a>
+          <a class="btn btn-ghost" href="#sing">Sing the Theme Song</a>
+        </div>
+        <div class="hero-meta"><span>👶 For ages 2–5</span><span>⏱️ Short &amp; sweet episodes</span><span>💚 One lesson at a time</span></div>
+        <div class="logo-strip">
+          <img src="assets/asset-02-cb050648cfe7.webp" alt="Little Bean Clubhouse logo — smiling bean in a straw hat in front of the bamboo clubhouse">
+          <p><strong>Little Bean Clubhouse — Grow &amp; Learn!</strong><br>Our home on the web is <strong>littlebeanclubhouse.com</strong>. Bookmark it, share the QR code at the bottom, and come back tomorrow — there’s always a new lesson on the chalkboard.</p>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="main" src="assets/asset-03-e9ef61f64504.webp" alt="Poe — long gray-streaked hair, goatee, straw hat with Jamaican colors and a green Jamaican shirt — with Beebo, Sprout and the kids drawing and learning together inside the jungle clubhouse">
+        <div class="hero-badge"><strong>Today’s Lesson: Grow &amp; Learn!</strong><span>That’s what the chalkboard says every day — and it’s true.</span></div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-inner"><span>B is for Bean</span><span>Count to Five</span><span>Please &amp; Thank You</span><span>Grow a Sprout</span><span>Clap &amp; Stomp</span><span>Share Your Crayons</span><span>B is for Bean</span><span>Count to Five</span></div></div>
+  </div></div>
+
+  <!-- FRIENDS -->
+  <section id="friends"><div class="wrap">
+    <div class="sec-head"><div class="kicker">Meet your friends</div><h2>Everyone’s waiting at the table</h2><p>The grown-up kids trust, and the two little beans who try everything first — so your little bean can try it too.</p></div>
+    <div class="friends">
+      <article class="friend">
+        <div class="friend-img"><img src="assets/asset-04-70b651700d47.webp" alt="Poe, the warm teacher in his straw hat and Jamaican-colors shirt, smiling in the clubhouse"></div>
+        <div class="friend-body"><h3>Poe</h3><div class="role" style="color:var(--jungle)">The Teacher</div><p>Warm, patient, and funny — Poe always has a book in one hand and a song ready to go. He greets every kid like family and never rushes a lesson.</p><div class="tags"><span>Straw hat</span><span>Always singing</span><span>Jamaican warmth</span></div></div>
+      </article>
+      <article class="friend">
+        <div class="friend-img bean"><img src="assets/asset-05-c64c1348237a.webp" alt="Beebo the bean with round glasses, green cap and backpack — front view from his plush design"></div>
+        <div class="friend-body"><h3>Beebo</h3><div class="role" style="color:var(--gold-dark)">The Book Bean • Curious &amp; Clever</div><p>Beebo wears round glasses and a green cap, carries his backpack everywhere, and loves books. He asks the questions, reads the lesson out loud, and figures things out carefully.</p><div class="tags"><span>Loves books</span><span>Asks questions</span><span>B is for Beebo!</span></div></div>
+      </article>
+      <article class="friend">
+        <div class="friend-img sprout"><img src="assets/asset-06-6efc141ee5e5.webp" alt="Sprout the bean with a green sprout on her head and a red polka-dot bandana — front view from her plush design"></div>
+        <div class="friend-body"><h3>Sprout</h3><div class="role" style="color:var(--red)">The Bouncy Bean • Brave &amp; Silly</div><p>You’ll spot Sprout by the little green sprout on her head and her red bandana — and now her backpack is red to match it. She’s bouncy, brave, and always first to try — counting, jumping, singing, all of it.</p><div class="tags"><span>Counts to five</span><span>First to try</span><span>A little bit silly</span></div></div>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- INSIDE -->
+  <section style="padding-top:6px"><div class="wrap">
+    <div class="interior">
+      <img src="assets/asset-07-ef09941c1d82.webp" alt="Inside the empty clubhouse — wooden table and chairs with crayons ready, chalkboard, lanterns, books and toys, jungle all around">
+      <div class="interior-text"><div class="kicker" style="color:var(--gold)">Step inside</div><h2>The clubhouse itself</h2><p>Bamboo walls, a thatched roof, and jungle peeking in on every side. This is the room before everyone arrives — crayons ready, lanterns glowing, and the chalkboard waiting for today’s lesson.</p><ul class="checklist"><li>The chalkboard that always reads “Today’s Lesson: …”</li><li>A big wooden table for drawing, counting &amp; building</li><li>Shelves of books, blocks, plants &amp; cozy cushions</li><li>Hibiscus, monstera leaves &amp; sunshine everywhere</li></ul></div>
+    </div>
+  </div></section>
+
+  <!-- WATCH -->
+  <section id="watch"><div class="wrap">
+    <div class="sec-head"><div class="kicker">Watch together</div><h2>Episodes 1 &amp; 2 are ready!</h2><p>Press play below — these are the finished episodes. Poe’s voice, the “Grow &amp; Learn!” theme song, and one small, happy lesson in each: one very important letter, and two magic words.</p></div>
+    <div class="watch-grid">
+      <div class="video-card">
+        <video controls preload="metadata" poster="assets/asset-03-e9ef61f64504.webp" playsinline>
+          <source src="assets/asset-08-4cfec2502255.mp4" type="video/mp4">
+          Your browser can’t play this video — but you can still sing along and color below!
+        </video>
+        <div class="video-meta"><h3>Episode 1 — “Beebo and the Letter B”</h3><p>The finished episode — Poe speaks in his Jamaican accent with the “Grow &amp; Learn!” theme song playing underneath. Beebo meets a letter that buzzes and bounces. B says <em>buh, buh</em> — can you say it with us?</p>
+          <div class="lines">
+            <div><b>Poe:</b> “Hi there, kids! How do you do!”</div>
+            <div><b>Poe:</b> “Today we meet a letter that buzzes and bounces — the letter B!”</div>
+            <div><b>Poe:</b> “Now you try! Trace the big B…”</div>
+            <div><b>Poe:</b> “Well done! That’s fantastic!” &nbsp;•&nbsp; <b>Poe:</b> “See you tomorrow, little beans!”</div>
+          </div>
+        </div>
+      </div>
+      <div>
+      <div class="video-card">
+        <video controls preload="metadata" poster="assets/asset-09-7f32f4e8f694.webp" playsinline>
+          <source src="assets/asset-10-747bcf8b2b71.mp4" type="video/mp4">
+          Your browser can’t play this video — but you can still sing along and color below!
+        </video>
+        <div class="video-meta"><h3>Episode 2 — “Please and Thank You”</h3><p>The finished episode — the “Grow &amp; Learn!” theme song opens the show, then the “Please and Thank You” song carries the lesson. Beebo asks Poe for a book with a polite “please,” and Sprout says “thank you” for her gift — two little magic words. Can you say them with us?</p>
+          <div class="lines">
+            <div><b>Poe:</b> “Today we learn two magic words! Please — and thank you!”</div>
+            <div><b>The kids:</b> “Please, may I have a red crayon?” … “Thank you!”</div>
+            <div><b>Poe:</b> “Well done! That’s fantastic!” &nbsp;•&nbsp; <b>Poe:</b> “See you tomorrow, little beans!”</div>
+          </div>
+        </div>
+      </div>
+        <div class="game" id="count-game">
+          <h3>🌱 Try it now: Count with Sprout!</h3><p>Tap each bean as you count out loud. Grown-ups: count together — no rushing.</p>
+          <div class="beans-row" role="group" aria-label="Counting beans 1 to 5">
+            <button class="bean-btn" data-n="1" aria-pressed="false" aria-label="Bean 1">1</button>
+            <button class="bean-btn" data-n="2" aria-pressed="false" aria-label="Bean 2">2</button>
+            <button class="bean-btn" data-n="3" aria-pressed="false" aria-label="Bean 3">3</button>
+            <button class="bean-btn" data-n="4" aria-pressed="false" aria-label="Bean 4">4</button>
+            <button class="bean-btn" data-n="5" aria-pressed="false" aria-label="Bean 5">5</button>
+          </div>
+          <div class="count-display" id="count-display" aria-live="polite">Tap bean <strong>1</strong> to start!</div>
+          <button class="btn btn-ghost" id="count-reset" style="margin-top:10px;padding:10px 16px;min-height:44px;font-size:14px">↺ Count again</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fred" style="font-size:22px;margin:28px 0 12px">How every episode works</h3>
+    <div class="format">
+      <div class="step"><div class="step-num" style="background:var(--leaf)">1</div><h3>Hello Song</h3><p>Beans and kids greet the day at the clubhouse door.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--gold-dark)">2</div><h3>Today’s Lesson</h3><p>One thing on the chalkboard — a letter, number, color, or kind word.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--bean)">3</div><h3>Bean Adventure</h3><p>Beebo &amp; Sprout try it, get it wrong, then try again.</p></div>
+      <div class="step"><div class="step-num" style="background:#2B7CB8">4</div><h3>Kids Try It</h3><p>The children draw, count, sing, or build it themselves.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--red)">5</div><h3>Goodbye Song</h3><p>A big “Grow &amp; Learn!” send-off until tomorrow.</p></div>
+    </div>
+  </div></section>
+
+  <!-- WEEKLY COMIC -->
+  <section id="comic" style="padding-top:6px"><div class="wrap">
+    <div class="sec-head"><div class="kicker">Weekly comic • A new adventure every week</div><h2>Beebo &amp; Sprout’s Weekly Comic</h2><p>A short three-panel adventure with the beans, fresh every week. Read the newest one big below — then wander back through the archive underneath.</p></div>
+
+    <article class="comic-card">
+      <div class="comic-top">
+        <div class="comic-badges"><span class="badge-latest">★ Latest comic</span><span class="badge-no">Comic No. 3</span></div>
+        <span class="comic-date"><time datetime="2026-11-30">Monday, November 30, 2026</time></span>
+      </div>
+      <figure class="comic-fig" style="margin-bottom:0">
+        <a href="assets/asset-11-c3fa96daf54d.webp" target="_blank" rel="noopener" aria-label="Open the Runaway Kite comic full size">
+          <img src="assets/asset-11-c3fa96daf54d.webp" alt="Three-panel comic, Beebo and Sprout and the Runaway Kite: Panel 1 — outside the clubhouse Beebo and Sprout fly a red kite together: “Hold on tight!” “Look, it flies!” Panel 2 — the wind carries the kite away and the two beans chase after it: “Oh no, my kite!” “I will help!” Panel 3 — together they catch the kite and hold it safe: “Teamwork works!” “We did it!”">
+        </a>
+      </figure>
+      <div class="comic-body">
+        <h3>Beebo and Sprout and the Runaway Kite</h3>
+        <p>Beebo and Sprout fly a red kite outside the clubhouse — but the wind carries it away! Together they chase it down and catch it safe. Tap the comic to see it full size.</p>
+        <div class="panels">
+          <div class="panel-cap"><b>1</b><span>The beans fly a red kite together — “Hold on tight!” “Look, it flies!”</span></div>
+          <div class="panel-cap"><b>2</b><span>The wind carries the kite away — “Oh no, my kite!” “I will help!”</span></div>
+          <div class="panel-cap"><b>3</b><span>Together they catch the kite safe and sound — “Teamwork works!” “We did it!”</span></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="archive-head"><h3 class="fred">Comic Archive</h3><p>Every weekly adventure, kept right here to read again.</p></div>
+    <div class="archive-grid">
+      <a class="archive-card" href="assets/asset-12-ecf4992c372d.webp" target="_blank" rel="noopener" aria-label="Open Comic No. 1 — Beebo and Sprout and the Leaf Boat — full size">
+        <img src="assets/asset-12-ecf4992c372d.webp" alt="Thumbnail of Comic No. 1 — Beebo and Sprout and the Leaf Boat">
+        <div><strong>No. 1 — The Leaf Boat</strong><span>Sunday, November 22, 2026</span>
+          <p class="archive-read">Read along: 1 — Beebo reads under the tree: “My book is the best!” 2 — Sprout brings a giant leaf: “Hold on tight!” “All aboard!” 3 — Across the puddle they go: “Best sail ever!” “Again! Again!”</p>
+        </div>
+      </a>
+      <a class="archive-card" href="assets/asset-13-d1397a409dcc.webp" target="_blank" rel="noopener" aria-label="Open Comic No. 2 — Beebo and Sprout and the Magic Sprout — full size">
+        <img src="assets/asset-13-d1397a409dcc.webp" alt="Thumbnail of Comic No. 2 — Beebo and Sprout and the Magic Sprout">
+        <div><strong>No. 2 — The Magic Sprout</strong><span>Monday, November 23, 2026</span>
+          <p class="archive-read">Read along: 1 — Beebo plants a tiny seed at sunset: “Good night, little seed!” “Grow big!” 2 — At night the sprout glows and sparkles under the moon: “Wow!” “It’s growing!” 3 — In the morning a giant magic sprout towers over the clubhouse: “It grew overnight!” “Best sprout ever!”</p>
+        </div>
+      </a>
+      <div class="archive-next">
+        <span class="sprout-emoji" aria-hidden="true">🌱</span>
+        <strong>Comic No. 4 arrives next week!</strong>
+        <span>A brand-new Beebo &amp; Sprout adventure will land right here — and No. 3 will move into the archive beside No. 1 and No. 2.</span>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- SING -->
+  <section id="sing" style="padding-top:6px"><div class="wrap">
+    <div class="song-wrap">
+      <div class="kicker">Sing along • Theme song</div><h2>“Grow &amp; Learn!”</h2><p>Clap your hands and stomp your feet — sing it loud and sing it sweet. Here are Edward’s words, just the way the clubhouse sings them.</p>
+      <div class="song-grid">
+        <div class="verse"><h3>Verse 1</h3><p>Hi there kids,
+how do you do!
+We have loads of fun for you.
+We’re going to grow,
+we’re going to learn.
+We’re too cool, cool
+to get a sunburn!</p></div>
+        <div class="verse chorus"><h3>★ Chorus — Sing it twice! ★</h3><p>Grow and learn! Learn and grow —
+At the Little Bean Clubhouse, it’s our turn!
+Clap your hands and stomp your feet,
+Sing it loud and sing it sweet —
+Grow and learn! Learn and grow!
+At the Little Bean Clubhouse, it’s our turn!</p></div>
+        <div class="verse"><h3>Verse 2</h3><p>Our time together
+is always so great.
+So many fun things
+to create!
+We will dance and we will sing,
+until the recess bell rings.</p></div>
+      </div>
+      <p style="margin-top:16px;font-size:14px">Then the chorus comes back one more time — louder! <strong style="color:#fff">See you tomorrow, little beans!</strong></p>
+    </div>
+  </div></section>
+
+  <!-- COLOR -->
+  <section id="color"><div class="wrap">
+    <div class="sec-head"><div class="kicker">Color &amp; play • Free to print</div><h2>The Coloring Book</h2><p>Seven pages to print at home — crayons ready! Welcome at the clubhouse, Beebo and the letter B, counting with Sprout, growing a sprout, and two kind-word pages: “Please!” and “Thank You!”</p></div>
+    <div class="color-grid">
+      <div class="color-card"><img src="assets/asset-14-1d89bb5fdcdf.webp" alt="Coloring page — welcome at the clubhouse with Poe, Beebo, Sprout and the kids"><div><strong>Welcome!</strong><span>Everyone at the clubhouse door</span></div></div>
+      <div class="color-card"><img src="assets/asset-15-014c53f18fe2.webp" alt="Coloring page — Beebo and the big letter B"><div><strong>Beebo &amp; the Letter B</strong><span>B is for Bean — and for Beebo!</span></div></div>
+      <div class="color-card"><img src="assets/asset-16-c1b5463cad45.webp" alt="Coloring page — counting with Sprout, numbers 1 to 5"><div><strong>Counting with Sprout</strong><span>Count the beans: 1, 2, 3, 4, 5</span></div></div>
+      <div class="color-card"><img src="assets/asset-17-b3857ec24c73.webp" alt="Coloring page — growing a sprout in a cup"><div><strong>Growing a Sprout</strong><span>Watch something small grow big</span></div></div>
+    </div>
+    <div class="color-list"><span>📖 Cover — Logo page</span><span>👋 Welcome</span><span>🅱️ Letter B</span><span>🔢 Counting 1–5</span><span>🌱 Growing a Sprout</span><span>🙏 Please!</span><span>💚 Thank You!</span></div>
+    <div class="btns"><a class="btn btn-primary" href="assets/asset-01-a413c4b01bcf.pdf" download>⬇ Download the Full Coloring Book (PDF, 7 pages)</a><a class="btn btn-ghost" href="assets/asset-01-a413c4b01bcf.pdf" target="_blank" rel="noopener">Open &amp; Print →</a></div>
+    <p style="color:var(--muted);font-size:14px;margin-top:10px">Tip for grown-ups: print the Letter B page twice — once to color, once to trace the big B with a finger, just like in Episode 1.</p>
+  </div></section>
+
+  <!-- PLUSH -->
+  <section style="padding-top:6px"><div class="wrap">
+    <div class="sec-head"><div class="kicker">Coming soon • Hug them at home</div><h2>Beebo &amp; Sprout Plush Buddies</h2><p>The beans are becoming 10-inch-tall stuffed friends you can hold. Here are their designs — front, back, and both sides — so you can see every stitch.</p></div>
+    <div class="two">
+      <div class="plush"><img src="assets/asset-05-c64c1348237a.webp" alt="Beebo plush design — front, back, left and right views, 10 inches tall, with green cap, glasses and backpack"><div><h3>Beebo — 10″ Plush</h3><p>Green cap with the Jamaican flag, round glasses, and his little green backpack. Curious, careful, clever — and very huggable.</p></div></div>
+      <div class="plush"><img src="assets/asset-06-6efc141ee5e5.webp" alt="Sprout plush design — front, back, left and right views, 10 inches tall, with sprout on head, red bandana and red backpack"><div><h3>Sprout — 10″ Plush</h3><p>Green sprout on top, red polka-dot bandana, and her own red backpack — red to match her bandana. Bouncy, brave, and ready for every adventure.</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- VISIT / SHARE -->
+  <section id="visit" style="padding-top:6px"><div class="wrap">
+    <div class="share">
+      <div>
+        <div class="kicker">Bookmark us • Share us</div><h2>Come back tomorrow, little beans!</h2><p>This page is free, forever — no sign-up, no ads for kids, just the clubhouse. Save it, share it with another family, or stick the QR code on a flyer or the coloring book cover.</p>
+        <div class="domain">littlebeanclubhouse.com</div>
+        <div class="qr-row"><img src="assets/asset-18-7e56a47b0546.png" alt="QR code linking to littlebeanclubhouse.com"><p><strong>Point a phone camera here →</strong><br>This QR code goes straight to <strong>https://littlebeanclubhouse.com</strong>. It’s the same code on our logo — perfect for printing.</p></div>
+        <div class="btns"><a class="btn btn-gold" href="assets/asset-19-60f7f405779c.webp" download>⬇ Download Logo + QR for Printing</a></div>
+      </div>
+      <img class="qr-logo" src="assets/asset-19-60f7f405779c.webp" alt="Little Bean Clubhouse logo with Grow and Learn tagline, website address, and QR code underneath">
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px" class="grown-grid">
+      <div class="step"><h3>For grown-ups</h3><p>Every episode teaches exactly one small thing, on purpose. Watch together, then try it at the kitchen table — count five beans, find the letter B, say please &amp; thank you.</p></div>
+      <div class="step"><h3>Kindness first</h3><p>The beans get things wrong first, then figure it out. Nobody gets scolded in the clubhouse — we try again, together.</p></div>
+      <div class="step"><h3>What’s next?</h3><p>Episode 2, more coloring pages, storybooks for each lesson, and the plush beans. The chalkboard always has something new.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><strong>Little Bean Clubhouse — Grow &amp; Learn! 🌱</strong>littlebeanclubhouse.com • A jungle clubhouse where little beans grow big minds.<br>Made with sunshine, songs, and one letter at a time.</div></footer>
+
+<style>@media(max-width:860px){.grown-grid{grid-template-columns:1fr!important}}</style>
+<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.bean-btn'));
+  var display = document.getElementById('count-display');
+  var reset = document.getElementById('count-reset');
+  var words = ['','One!','Two!','Three!','Four!','Five! 🎉'];
+  function counted(){ return btns.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length; }
+  function render(){
+    var n = counted();
+    if(n===0){ display.innerHTML = 'Tap bean <strong>1</strong> to start!'; }
+    else if(n<5){ display.innerHTML = '<strong>'+n+'</strong> — '+words[n]+' Tap bean <strong>'+(n+1)+'</strong> next!'; }
+    else { display.innerHTML = '<strong>5</strong> — Five! 🎉 Well done! That\u2019s fantastic!'; }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var n = parseInt(b.getAttribute('data-n'),10);
+      var cur = counted();
+      // Allow tapping in order, or untapping the last one
+      if(b.getAttribute('aria-pressed')==='true'){
+        if(n===cur){ b.setAttribute('aria-pressed','false'); }
+      } else if(n===cur+1){
+        b.setAttribute('aria-pressed','true');
+      } else {
+        // gently guide: flash the next bean
+        var next = btns[cur];
+        if(next){ next.style.transform='scale(1.18)'; setTimeout(function(){next.style.transform='';},220); }
+        display.innerHTML = 'Let\u2019s go in order — tap bean <strong>'+(cur+1)+'</strong>!';
+        return;
+      }
+      render();
+    });
+  });
+  if(reset){ reset.addEventListener('click', function(){ btns.forEach(function(b){b.setAttribute('aria-pressed','false')}); render(); }); }
+  render();
+})();
+</script>
+</body>
+</html>
