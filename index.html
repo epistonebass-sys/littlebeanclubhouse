@@ -193,6 +193,9 @@
   .song-wrap h2{color:#fff;font-size:36px;margin:6px 0 6px}
   .song-wrap .kicker{color:var(--gold)}
   .song-wrap>p{color:#D8E8CC;max-width:36em;margin:0}
+  .song-player{margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
+  .song-player strong{display:block;font-family:"Fredoka";font-size:19px;color:#fff;margin-bottom:12px}
+  .song-player audio{width:100%;display:block}
   .song-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
   @media(max-width:860px){.song-grid{grid-template-columns:1fr}}
   .verse{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
@@ -427,6 +430,13 @@
   <section id="sing" style="padding-top:6px"><div class="wrap">
     <div class="song-wrap">
       <div class="kicker">Sing along • Theme song</div><h2>“Grow &amp; Learn!”</h2><p>Clap your hands and stomp your feet — sing it loud and sing it sweet. Here are Edward’s words, just the way the clubhouse sings them.</p>
+      <div class="song-player">
+        <strong>🎵 Hear the whole song — press play!</strong>
+        <audio controls preload="metadata">
+          <source src="assets/asset-23bb622abdc9.mp3" type="audio/mpeg">
+          Your browser can’t play this audio — but you can still read the words and sing along below!
+        </audio>
+      </div>
       <div class="song-grid">
         <div class="verse"><h3>Verse 1</h3><p>Hi there kids,
 how do you do!
